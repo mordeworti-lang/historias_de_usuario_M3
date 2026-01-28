@@ -47,7 +47,7 @@ const productos = {
   }
 };
 
-console.log("📦 PRODUCTOS REGISTRADOS:");
+console.log(" PRODUCTOS REGISTRADOS:");
 console.log(productos);
 console.log("\n");
 
@@ -55,7 +55,7 @@ console.log("\n");
 // TASK 2: Uso de Set en JavaScript
 // ============================================
 
-console.log("🔢 TRABAJANDO CON SET:");
+console.log(" TRABAJANDO CON SET:");
 console.log("─".repeat(50));
 
 // Crear un Set con valores repetidos para demostrar eliminación de duplicados
@@ -69,22 +69,22 @@ console.log("Tamaño del Set:", numerosUnicos.size);
 
 // Agregar un nuevo número al Set
 numerosUnicos.add(11);
-console.log("\n✅ Número 11 agregado al Set");
+console.log("\n Número 11 agregado al Set");
 console.log("Set actualizado:", numerosUnicos);
 
 // Verificar si un número existe en el Set
 const numeroBuscado = 5;
 const existe = numerosUnicos.has(numeroBuscado);
-console.log(`\n🔍 ¿El número ${numeroBuscado} existe en el Set? ${existe ? "Sí" : "No"}`);
+console.log(`\n ¿El número ${numeroBuscado} existe en el Set? ${existe ? "Sí" : "No"}`);
 
 // Eliminar un número del Set
 const numeroAEliminar = 3;
 numerosUnicos.delete(numeroAEliminar);
-console.log(`\n❌ Número ${numeroAEliminar} eliminado del Set`);
+console.log(`\n Número ${numeroAEliminar} eliminado del Set`);
 console.log("Set actualizado:", numerosUnicos);
 
 // Recorrer el Set usando for...of
-console.log("\n📋 Recorriendo el Set con for...of:");
+console.log("\n Recorriendo el Set con for...of:");
 for (const numero of numerosUnicos) {
   console.log(`  → ${numero}`);
 }
@@ -95,7 +95,7 @@ console.log("\n");
 // TASK 3: Creación de un Map
 // ============================================
 
-console.log("🗺️  TRABAJANDO CON MAP:");
+console.log("  TRABAJANDO CON MAP:");
 console.log("─".repeat(50));
 
 /**
@@ -113,7 +113,7 @@ console.log(mapaProductos);
 console.log("Tamaño del Map:", mapaProductos.size);
 
 // Acceder a un valor específico del Map
-console.log("\n🔎 Producto en categoría 'Electrónica':", mapaProductos.get("Electrónica"));
+console.log("\n Producto en categoría 'Electrónica':", mapaProductos.get("Electrónica"));
 
 // Verificar si existe una clave
 console.log("¿Existe la categoría 'Audio'?", mapaProductos.has("Audio"));
@@ -124,11 +124,11 @@ console.log("\n");
 // TASK 4: Iteración sobre las estructuras de datos
 // ============================================
 
-console.log("🔄 ITERACIÓN SOBRE ESTRUCTURAS DE DATOS:");
+console.log(" ITERACIÓN SOBRE ESTRUCTURAS DE DATOS:");
 console.log("─".repeat(50));
 
 // Usar for...in para recorrer el objeto de productos
-console.log("\n1️⃣  Recorriendo OBJETO con for...in:");
+console.log("\n Recorriendo OBJETO con for...in:");
 for (const clave in productos) {
   console.log(`\n  Clave: ${clave}`);
   console.log(`    → ID: ${productos[clave].id}`);
@@ -138,19 +138,19 @@ for (const clave in productos) {
 }
 
 // Usar for...of para recorrer el Set
-console.log("\n\n2️⃣  Recorriendo SET con for...of:");
+console.log("\n\n Recorriendo SET con for...of:");
 for (const numero of numerosUnicos) {
   console.log(`  → Número: ${numero}`);
 }
 
 // Usar forEach() para recorrer el Map
-console.log("\n\n3️⃣  Recorriendo MAP con forEach():");
+console.log("\n\n Recorriendo MAP con forEach():");
 mapaProductos.forEach((valor, clave) => {
   console.log(`  Categoría: ${clave} → Producto destacado: ${valor}`);
 });
 
 // Métodos adicionales de Object
-console.log("\n\n4️⃣  Métodos de Object:");
+console.log("\n\n Métodos de Object:");
 console.log("\n  Object.keys() - Claves del objeto:");
 console.log("  ", Object.keys(productos));
 
@@ -170,7 +170,7 @@ console.log("\n");
 // TASK 5: Validación y pruebas
 // ============================================
 
-console.log("✅ VALIDACIÓN Y PRUEBAS:");
+console.log(" VALIDACIÓN Y PRUEBAS:");
 console.log("─".repeat(50));
 
 /**
@@ -207,42 +207,42 @@ function validarProducto(producto) {
 }
 
 // Validar todos los productos
-console.log("\n🔍 Validando productos:");
+console.log("\n Validando productos:");
 let productosValidos = 0;
 let productosInvalidos = 0;
 
 for (const clave in productos) {
   const esValido = validarProducto(productos[clave]);
   if (esValido) {
-    console.log(`  ✅ ${productos[clave].nombre} - Válido`);
+    console.log(`   ${productos[clave].nombre} - Válido`);
     productosValidos++;
   } else {
-    console.log(`  ❌ Producto con clave "${clave}" - Inválido`);
+    console.log(`  Producto con clave "${clave}" - Inválido`);
     productosInvalidos++;
   }
 }
 
-console.log(`\n📊 Resultado: ${productosValidos} válidos, ${productosInvalidos} inválidos`);
+console.log(`\n Resultado: ${productosValidos} válidos, ${productosInvalidos} inválidos`);
 
 // Mostrar resumen final
-console.log("\n\n📋 RESUMEN FINAL:");
+console.log("\n\n RESUMEN FINAL:");
 console.log("─".repeat(50));
 console.log(`Total de productos (Objeto): ${Object.keys(productos).length}`);
 console.log(`Números únicos (Set): ${numerosUnicos.size}`);
 console.log(`Categorías registradas (Map): ${mapaProductos.size}`);
 
 // Lista completa de productos
-console.log("\n📦 Lista completa de productos:");
+console.log("\n Lista completa de productos:");
 Object.values(productos).forEach((prod, index) => {
   console.log(`  ${index + 1}. ${prod.nombre} - $${prod.precio} (${prod.categoria})`);
 });
 
 // Lista de productos únicos usando Set
-console.log("\n🔢 Números únicos en el Set:");
+console.log("\n Números únicos en el Set:");
 console.log("  ", Array.from(numerosUnicos).join(", "));
 
 // Categorías y nombres de productos usando Map
-console.log("\n🗂️  Categorías y productos destacados (Map):");
+console.log("\n Categorías y productos destacados (Map):");
 mapaProductos.forEach((producto, categoria) => {
   console.log(`  ${categoria}: ${producto}`);
 });

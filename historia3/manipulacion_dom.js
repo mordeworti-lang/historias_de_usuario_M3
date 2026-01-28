@@ -19,7 +19,7 @@ const emptyState = document.getElementById("emptyState");
 const btnLimpiarTodo = document.getElementById("btnLimpiarTodo");
 
 // Loggear en consola las referencias para confirmar que existen
-console.log("📋 Elementos del DOM seleccionados:");
+console.log(" Elementos del DOM seleccionados:");
 console.log("  - Input de nota:", inputNota);
 console.log("  - Botón agregar:", btnAgregar);
 console.log("  - Lista de notas:", listaNotas);
@@ -46,7 +46,7 @@ const STORAGE_KEY = "notas";
  * Función para cargar notas desde Local Storage
  */
 function cargarNotasDesdeStorage() {
-  console.log("🔄 Cargando notas desde Local Storage...");
+  console.log(" Cargando notas desde Local Storage...");
   
   try {
     // Intentar obtener las notas del Local Storage
@@ -55,7 +55,7 @@ function cargarNotasDesdeStorage() {
     if (notasGuardadas) {
       // Parsear el JSON y asignarlo al arreglo
       notasArray = JSON.parse(notasGuardadas);
-      console.log(`✅ ${notasArray.length} nota(s) cargada(s) desde Local Storage`);
+      console.log(` ${notasArray.length} nota(s) cargada(s) desde Local Storage`);
       console.log("Notas cargadas:", notasArray);
       
       // Renderizar todas las notas cargadas
@@ -66,10 +66,10 @@ function cargarNotasDesdeStorage() {
       actualizarContador();
       actualizarEmptyState();
     } else {
-      console.log("ℹ️  No hay notas guardadas en Local Storage");
+      console.log("  No hay notas guardadas en Local Storage");
     }
   } catch (error) {
-    console.error("❌ Error al cargar notas desde Local Storage:", error);
+    console.error(" Error al cargar notas desde Local Storage:", error);
   }
 }
 
@@ -80,9 +80,9 @@ function guardarNotasEnStorage() {
   try {
     // Convertir el arreglo a JSON y guardarlo
     localStorage.setItem(STORAGE_KEY, JSON.stringify(notasArray));
-    console.log("💾 Notas guardadas en Local Storage:", notasArray);
+    console.log(" Notas guardadas en Local Storage:", notasArray);
   } catch (error) {
-    console.error("❌ Error al guardar notas en Local Storage:", error);
+    console.error(" Error al guardar notas en Local Storage:", error);
   }
 }
 
@@ -99,13 +99,13 @@ function validarInput() {
   
   if (valorInput === "") {
     // Mostrar mensaje de error si el input está vacío
-    alert("⚠️ Por favor, escribe una nota antes de agregar");
-    console.log("❌ Validación fallida: Input vacío");
+    alert(" Por favor, escribe una nota antes de agregar");
+    console.log(" Validación fallida: Input vacío");
     inputNota.focus();
     return false;
   }
   
-  console.log("✅ Validación exitosa");
+  console.log(" Validación exitosa");
   return true;
 }
 
@@ -141,7 +141,7 @@ function renderizarNota(textoNota, guardarEnStorage = true) {
   // Insertar el <li> en la lista usando appendChild
   listaNotas.appendChild(li);
   
-  console.log(`📝 Nota agregada al DOM: "${textoNota}"`);
+  console.log(` Nota agregada al DOM: "${textoNota}"`);
   
   // Guardar en el arreglo si es necesario
   if (guardarEnStorage) {
@@ -175,7 +175,7 @@ function agregarNota() {
   actualizarContador();
   actualizarEmptyState();
   
-  console.log("✅ Proceso de agregar nota completado\n");
+  console.log(" Proceso de agregar nota completado\n");
 }
 
 // ============================================
@@ -191,7 +191,7 @@ function eliminarNota(elementoLi, textoNota) {
   // Remover el <li> del DOM usando removeChild
   listaNotas.removeChild(elementoLi);
   
-  console.log(`🗑️  Nota eliminada del DOM: "${textoNota}"`);
+  console.log(`  Nota eliminada del DOM: "${textoNota}"`);
   
   // Eliminar del arreglo
   const indice = notasArray.indexOf(textoNota);
@@ -204,7 +204,7 @@ function eliminarNota(elementoLi, textoNota) {
   actualizarContador();
   actualizarEmptyState();
   
-  console.log("✅ Proceso de eliminar nota completado\n");
+  console.log(" Proceso de eliminar nota completado\n");
 }
 
 /**
@@ -231,7 +231,7 @@ function limpiarTodasLasNotas() {
     actualizarContador();
     actualizarEmptyState();
     
-    console.log("🗑️  Todas las notas han sido eliminadas\n");
+    console.log("  Todas las notas han sido eliminadas\n");
   }
 }
 
@@ -282,7 +282,7 @@ btnLimpiarTodo.addEventListener("click", limpiarTodasLasNotas);
  * Función de inicialización que se ejecuta al cargar la página
  */
 function inicializarApp() {
-  console.log("🚀 Inicializando aplicación...\n");
+  console.log(" Inicializando aplicación...\n");
   
   // Cargar notas desde Local Storage
   cargarNotasDesdeStorage();
@@ -290,9 +290,9 @@ function inicializarApp() {
   // Enfocar el input
   inputNota.focus();
   
-  console.log("✅ Aplicación inicializada correctamente");
+  console.log(" Aplicación inicializada correctamente");
   console.log("─".repeat(50));
-  console.log("💡 Abre la pestaña 'Application' > 'Local Storage' en DevTools");
+  console.log(" Abre la pestaña 'Application' > 'Local Storage' en DevTools");
   console.log("   para ver las notas guardadas en tiempo real");
   console.log("─".repeat(50));
   console.log("\n");
@@ -313,7 +313,7 @@ if (document.readyState === "loading") {
  * Función para mostrar estadísticas en consola (útil para debugging)
  */
 function mostrarEstadisticas() {
-  console.log("\n📊 ESTADÍSTICAS DE LA APLICACIÓN:");
+  console.log("\n ESTADÍSTICAS DE LA APLICACIÓN:");
   console.log("─".repeat(50));
   console.log(`Total de notas: ${notasArray.length}`);
   console.log(`Notas en DOM: ${listaNotas.querySelectorAll(".nota-item").length}`);
@@ -325,4 +325,4 @@ function mostrarEstadisticas() {
 // Exponer función de estadísticas en la consola para debugging
 window.mostrarEstadisticas = mostrarEstadisticas;
 
-console.log("💡 TIP: Escribe 'mostrarEstadisticas()' en la consola para ver las estadísticas de la app");
+console.log(" TIP: Escribe 'mostrarEstadisticas()' en la consola para ver las estadísticas de la app");
