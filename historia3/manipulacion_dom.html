@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-App de Notas - DOM y Local Storage</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        
+        .main-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .header-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header-section h1 {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .header-section p {
+            color: #6c757d;
+        }
+        
+        .nota-item {
+            transition: all 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+        
+        .nota-item:hover {
+            background-color: #f8f9fa;
+            transform: translateX(5px);
+        }
+        
+        .btn-eliminar {
+            transition: all 0.2s ease;
+        }
+        
+        .btn-eliminar:hover {
+            transform: scale(1.1);
+        }
+        
+        .contador-notas {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6c757d;
+        }
+        
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- TASK 1: Estructura base (HTML) -->
+        <div class="main-container">
+            
+            <!-- Header Section -->
+            <div class="header-section">
+                <h1><i class="bi bi-journal-text"></i> Mini-App de Notas</h1>
+                <p class="mb-0">Agrega, elimina y gestiona tus notas. ¡Todo se guarda automáticamente!</p>
+            </div>
+            
+            <!-- Contador de notas -->
+            <div class="contador-notas">
+                <h5 class="mb-0">
+                    <i class="bi bi-list-check"></i> 
+                    Tienes <span id="contadorNotas">0</span> nota(s) guardada(s)
+                </h5>
+            </div>
+            
+            <!-- Formulario de entrada -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <div class="row g-2">
+                        <div class="col-12 col-md-8">
+                            <input 
+                                type="text" 
+                                class="form-control form-control-lg" 
+                                id="inputNota" 
+                                placeholder="Escribe tu nota aquí..."
+                                maxlength="200"
+                            >
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <button 
+                                class="btn btn-primary btn-lg w-100" 
+                                id="btnAgregar"
+                            >
+                                <i class="bi bi-plus-circle"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                    <small class="text-muted d-block mt-2">
+                        <i class="bi bi-info-circle"></i> Máximo 200 caracteres por nota
+                    </small>
+                </div>
+            </div>
+            
+            <!-- Lista de notas -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-card-list"></i> Mis Notas</h5>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush" id="listaNotas">
+                        <!-- Las notas se agregarán aquí dinámicamente -->
+                        <li class="list-group-item empty-state" id="emptyState">
+                            <i class="bi bi-inbox"></i>
+                            <p class="mb-0">No hay notas todavía</p>
+                            <small>¡Agrega tu primera nota arriba!</small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Footer con botón de limpiar todo -->
+            <div class="text-center mt-4">
+                <button class="btn btn-outline-danger" id="btnLimpiarTodo">
+                    <i class="bi bi-trash"></i> Limpiar todas las notas
+                </button>
+            </div>
+            
+        </div>
+    </div>
+    
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript personalizado -->
+    <script src="manipulacion_dom.js"></script>
+</body>
+</html>
