@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini-App de Notas Pro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+
+<body class="bg-body-tertiary">
+
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-md-9">
+
+                <div class="card shadow-lg border-0 rounded-4">
+
+                    <div class="card-body p-4">
+
+                        <!-- Header -->
+                        <div class="text-center mb-4">
+                            <h2 class="fw-bold text-primary">
+                                <i class="bi bi-journal-richtext"></i> Mis Notas
+                            </h2>
+                            <p class="text-muted mb-0">
+                                Organiza tus ideas fácilmente. Se guardan automáticamente.
+                            </p>
+                        </div>
+
+                        <!-- Contador -->
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="mb-0 text-muted">Total de notas</h6>
+                            <span class="badge bg-primary fs-6 px-3 py-2 rounded-pill" id="contadorNotas">
+                                0
+                            </span>
+                        </div>
+
+                        <!-- Input con icono -->
+                        <div class="input-group input-group-lg mb-4">
+                            <span class="input-group-text bg-white">
+                                <i class="bi bi-pencil"></i>
+                            </span>
+                            <input type="text"
+                                id="inputNota"
+                                class="form-control"
+                                placeholder="Escribe tu nota..." 
+                                maxlength="200">
+                            <button id="btnAgregar" class="btn btn-primary">
+                                <i class="bi bi-plus-lg"></i>
+                            </button>
+                        </div> 
+
+                        <!-- Lista -->
+                        <ul class="list-group list-group-flush mb-3" id="listaNotas">
+                            <li class="list-group-item text-center text-muted py-4" id="emptyState">
+                                <i class="bi bi-inbox fs-1 text-muted"></i>
+                                <p class="mt-2 mb-0">No hay notas aún. ¡Escribe la primera!</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button class="btn btn-outline-danger border-2 rounded-pill text-center" id="btnLimpiarTodo">
+                            <i class="bi bi-trash"></i> Limpiar todas las notas
+                        </button>
+                    </div>
+                </div> 
+            </div>
+        </div>
+    </div>
+    <script src="manipulacion_dom.js"></script>
+</body>
+</html>
